@@ -12,20 +12,22 @@ import (
 
 func TestParseDumpFormats(t *testing.T) {
 	tests := []struct {
-		format  string
-		baseURL string
-		input   string
-		want    string
+		name   string
+		format string
+		input  string
+		want   string
 	}{
-		{"paths", "", "dir/file\n", "dir/file"},
-		{"find", "", "dir/file\t42\t1700000000.5\tf\n", "dir/file"},
-		{"ls", "", "./dir:\n-rw-r--r-- 1 user group 42 1700000000 file name\n", "dir/file name"},
-		{"lftp", "", "/dir/file\n", "dir/file"},
-		{"opendirindexer", "https://example.org/pub/", "https://example.org/pub/dir/file\n", "dir/file"},
+		{"paths", "paths", "dir/file\n", "dir/file"},
+		{"find", "find", "dir/file\t42\t1700000000.5\tf\n", "dir/file"},
+		{"ls", "ls", "./dir:\n-rw-r--r-- 1 user group 42 1700000000 file name\n", "dir/file name"},
+		{"lftp", "lftp", "/dir/file\n", "dir/file"},
+		{"opendirindexer", "opendirindexer", "https://example.org/pub/dir/file\n", "example.org/pub/dir/file"},
+		{"oi_multiple_hosts", "oi", "https://example.org/pub/dir/file\nhttps://other.example/files/item\n", "other.example/files/item"},
+		{"oi_root", "oi", "https://example.org/\n", "example.org"},
 	}
 	for _, test := range tests {
-		t.Run(test.format, func(t *testing.T) {
-			entries, err := parseDump(bytes.NewBufferString(test.input), test.format, test.baseURL, "")
+		t.Run(test.name, func(t *testing.T) {
+			entries, err := parseDump(bytes.NewBufferString(test.input), test.format, "")
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -36,6 +38,13 @@ func TestParseDumpFormats(t *testing.T) {
 				t.Fatalf("find metadata not preserved: %#v", entries[0])
 			}
 		})
+	}
+}
+
+func TestParseIndexerURLRejectsTraversal(t *testing.T) {
+	_, err := parseDump(bytes.NewBufferString("https://example.org/../outside\n"), "oi", "")
+	if err == nil {
+		t.Fatal("expected URL path traversal to be rejected")
 	}
 }
 
@@ -62,7 +71,7 @@ func TestLoadArchiveAndGzip(t *testing.T) {
 	if err := zipFile.Close(); err != nil {
 		t.Fatal(err)
 	}
-	entries, err := loadIndex(zipPath, "find", "")
+	entries, err := loadIndex(zipPath, "find")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -85,7 +94,7 @@ func TestLoadArchiveAndGzip(t *testing.T) {
 	if err := gzFile.Close(); err != nil {
 		t.Fatal(err)
 	}
-	entries, err = loadIndex(gzPath, "find", "")
+	entries, err = loadIndex(gzPath, "find")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -119,7 +128,7 @@ func TestLoadTarGzip(t *testing.T) {
 		if err := os.WriteFile(path, test.data, 0600); err != nil {
 			t.Fatal(err)
 		}
-		entries, err := loadIndex(path, "paths", "")
+		entries, err := loadIndex(path, "paths")
 		if err != nil {
 			t.Fatal(err)
 		}

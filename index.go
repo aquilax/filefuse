@@ -25,18 +25,15 @@ type indexEntry struct {
 	HasModTime bool
 }
 
-func loadIndex(filename, format, baseURL string) ([]indexEntry, error) {
+func loadIndex(filename, format string) ([]indexEntry, error) {
 	switch format {
-	case "paths", "find", "ls", "lftp", "opendirindexer":
+	case "paths", "find", "ls", "lftp", "opendirindexer", "oi":
 	default:
 		return nil, fmt.Errorf("unsupported input format %q", format)
 	}
-	if format == "opendirindexer" && baseURL == "" {
-		return nil, fmt.Errorf("--base-url is required for opendirindexer input")
-	}
 	switch {
 	case strings.HasSuffix(strings.ToLower(filename), ".zip"):
-		return loadZip(filename, format, baseURL)
+		return loadZip(filename, format)
 	case strings.HasSuffix(strings.ToLower(filename), ".tar.gz"):
 		f, err := os.Open(filename)
 		if err != nil {
@@ -48,14 +45,14 @@ func loadIndex(filename, format, baseURL string) ([]indexEntry, error) {
 			return nil, err
 		}
 		defer zr.Close()
-		return loadTar(zr, format, baseURL)
+		return loadTar(zr, format)
 	case strings.HasSuffix(strings.ToLower(filename), ".tar"):
 		f, err := os.Open(filename)
 		if err != nil {
 			return nil, err
 		}
 		defer f.Close()
-		return loadTar(f, format, baseURL)
+		return loadTar(f, format)
 	case strings.HasSuffix(strings.ToLower(filename), ".gz"):
 		f, err := os.Open(filename)
 		if err != nil {
@@ -67,18 +64,18 @@ func loadIndex(filename, format, baseURL string) ([]indexEntry, error) {
 			return nil, err
 		}
 		defer zr.Close()
-		return parseDump(zr, format, baseURL, "")
+		return parseDump(zr, format, "")
 	default:
 		f, err := os.Open(filename)
 		if err != nil {
 			return nil, err
 		}
 		defer f.Close()
-		return parseDump(f, format, baseURL, "")
+		return parseDump(f, format, "")
 	}
 }
 
-func loadZip(filename, format, baseURL string) ([]indexEntry, error) {
+func loadZip(filename, format string) ([]indexEntry, error) {
 	zr, err := zip.OpenReader(filename)
 	if err != nil {
 		return nil, err
@@ -93,7 +90,7 @@ func loadZip(filename, format, baseURL string) ([]indexEntry, error) {
 		if err != nil {
 			return nil, fmt.Errorf("open archive member %q: %w", file.Name, err)
 		}
-		part, parseErr := parseDump(rc, format, baseURL, file.Name)
+		part, parseErr := parseDump(rc, format, file.Name)
 		closeErr := rc.Close()
 		if parseErr != nil {
 			return nil, fmt.Errorf("parse archive member %q: %w", file.Name, parseErr)
@@ -106,7 +103,7 @@ func loadZip(filename, format, baseURL string) ([]indexEntry, error) {
 	return entries, nil
 }
 
-func loadTar(reader io.Reader, format, baseURL string) ([]indexEntry, error) {
+func loadTar(reader io.Reader, format string) ([]indexEntry, error) {
 	tr := tar.NewReader(reader)
 	var entries []indexEntry
 	for {
@@ -120,7 +117,7 @@ func loadTar(reader io.Reader, format, baseURL string) ([]indexEntry, error) {
 		if header.Typeflag != tar.TypeReg && header.Typeflag != tar.TypeRegA {
 			continue
 		}
-		part, err := parseDump(tr, format, baseURL, header.Name)
+		part, err := parseDump(tr, format, header.Name)
 		if err != nil {
 			return nil, fmt.Errorf("parse archive member %q: %w", header.Name, err)
 		}
@@ -128,7 +125,7 @@ func loadTar(reader io.Reader, format, baseURL string) ([]indexEntry, error) {
 	}
 }
 
-func parseDump(reader io.Reader, format, baseURL, prefix string) ([]indexEntry, error) {
+func parseDump(reader io.Reader, format, prefix string) ([]indexEntry, error) {
 	var entries []indexEntry
 	if prefix != "" {
 		clean, ok := cleanPath(prefix)
@@ -139,14 +136,11 @@ func parseDump(reader io.Reader, format, baseURL, prefix string) ([]indexEntry, 
 		prefix = clean
 	}
 
-	base, err := parseBaseURL(baseURL)
-	if err != nil {
-		return nil, err
-	}
 	scanner := bufio.NewScanner(reader)
 	scanner.Buffer(make([]byte, 4096), 4*1024*1024)
 	currentDir := ""
 	lineNo := 0
+	var err error
 	for scanner.Scan() {
 		lineNo++
 		raw := strings.TrimSpace(scanner.Text())
@@ -165,8 +159,8 @@ func parseDump(reader io.Reader, format, baseURL, prefix string) ([]indexEntry, 
 			if entry.Path == "" && err == nil {
 				continue
 			}
-		case "opendirindexer":
-			entry.Path, err = relativeIndexerPath(raw, base)
+		case "opendirindexer", "oi":
+			entry, err = parseIndexerURL(raw)
 		default:
 			return nil, fmt.Errorf("unsupported input format %q", format)
 		}
@@ -265,33 +259,24 @@ func parseLSLine(line, currentDir string) (indexEntry, string, error) {
 	}, currentDir, nil
 }
 
-func parseBaseURL(raw string) (*url.URL, error) {
-	if raw == "" {
-		return nil, nil
-	}
-	base, err := url.Parse(raw)
-	if err != nil || base.Scheme == "" || base.Host == "" {
-		return nil, fmt.Errorf("invalid --base-url %q", raw)
-	}
-	return base, nil
-}
-
-func relativeIndexerPath(raw string, base *url.URL) (string, error) {
-	if base == nil {
-		return "", fmt.Errorf("--base-url is required for opendirindexer input")
-	}
+func parseIndexerURL(raw string) (indexEntry, error) {
 	item, err := url.Parse(raw)
-	if err != nil || item.Scheme != base.Scheme || !strings.EqualFold(item.Host, base.Host) {
-		return "", fmt.Errorf("URL %q does not match --base-url", raw)
+	if err != nil || item.Scheme == "" || item.Hostname() == "" {
+		return indexEntry{}, fmt.Errorf("invalid absolute URL %q", raw)
 	}
-	prefix := strings.TrimSuffix(base.Path, "/")
-	if item.Path == prefix || (prefix == "" && item.Path == "/") {
-		return "", nil
+	host := strings.ToLower(item.Hostname())
+	urlPath := strings.Trim(item.Path, "/")
+	if urlPath == "" {
+		return indexEntry{Path: host, IsDir: true}, nil
 	}
-	if prefix != "" && item.Path != prefix && !strings.HasPrefix(item.Path, prefix+"/") {
-		return "", fmt.Errorf("URL %q is outside --base-url", raw)
+	cleanURLPath, ok := cleanPath(urlPath)
+	if !ok {
+		return indexEntry{}, fmt.Errorf("invalid URL path %q", item.Path)
 	}
-	return strings.TrimPrefix(item.Path, prefix+"/"), nil
+	return indexEntry{
+		Path:  path.Join(host, cleanURLPath),
+		IsDir: strings.HasSuffix(item.Path, "/"),
+	}, nil
 }
 
 func cleanPath(raw string) (string, bool) {

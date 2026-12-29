@@ -94,10 +94,9 @@ func applyMetadata(attr *fuse.Attr, entry indexEntry) {
 }
 
 func main() {
-	format := flag.String("format", "", "input format: paths, find, ls, lftp, or opendirindexer")
-	baseURL := flag.String("base-url", "", "source URL prefix for opendirindexer input")
+	format := flag.String("format", "", "input format: paths, find, ls, lftp, or opendirindexer (oi)")
 	flag.Usage = func() {
-		fmt.Fprintf(flag.CommandLine.Output(), "Usage: %s --format FORMAT [--base-url URL] <index-or-archive> <mountpoint>\n", os.Args[0])
+		fmt.Fprintf(flag.CommandLine.Output(), "Usage: %s --format FORMAT <index-or-archive> <mountpoint>\n", os.Args[0])
 		flag.PrintDefaults()
 	}
 	flag.Parse()
@@ -105,12 +104,7 @@ func main() {
 		flag.Usage()
 		os.Exit(2)
 	}
-	if *format != "opendirindexer" && *baseURL != "" {
-		fmt.Fprintln(os.Stderr, "--base-url is only valid with --format opendirindexer")
-		os.Exit(2)
-	}
-
-	entries, err := loadIndex(flag.Arg(0), *format, *baseURL)
+	entries, err := loadIndex(flag.Arg(0), *format)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "failed to read index: %v\n", err)
 		os.Exit(1)

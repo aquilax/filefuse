@@ -18,8 +18,8 @@ filefuse --format FORMAT <dump-or-archive> <mountpoint>
   (`d` or `f`).
 * `ls`: recursive long listing produced by GNU `ls -lR --time-style=+%s`.
 * `lftp`: one path per line, such as the output of lftp's `find` command.
-* `opendirindexer`: one URL per line. Set `--base-url` to the URL passed to
-  opendirindexer so file paths are relative to that directory.
+* `opendirindexer` (alias `oi`): one absolute URL per line. Each URL's hostname
+  becomes a top-level directory, followed by its path.
 
 ## Generate dumps
 
@@ -56,7 +56,7 @@ Install and run [opendirindexer](https://github.com/aquilax/opendirindexer):
 ```sh
 go install github.com/aquilax/opendirindexer@latest
 opendirindexer https://example.org/pub/ > urls.txt
-filefuse --format opendirindexer --base-url https://example.org/pub/ urls.txt /mnt/files
+filefuse --format oi urls.txt /mnt/files
 ```
 
 ## Archives
