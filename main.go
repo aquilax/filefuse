@@ -4,6 +4,7 @@ import (
 	"context"
 	"flag"
 	"fmt"
+	"log"
 	"os"
 	"os/signal"
 	"path"
@@ -119,12 +120,16 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Mount failed: %v\n", err)
 		os.Exit(1)
 	}
+	log.Printf("mount available at %s", flag.Arg(1))
 
 	c := make(chan os.Signal, 1)
 	signal.Notify(c, os.Interrupt, syscall.SIGTERM)
-	go func() {
-		<-c
-		server.Unmount()
-	}()
-	server.Wait()
+	sig := <-c
+	signal.Stop(c)
+	log.Printf("received %s; unmounting %s", sig, flag.Arg(1))
+	if err := server.Unmount(); err != nil {
+		log.Printf("failed to unmount filesystem at %s: %v", flag.Arg(1), err)
+		os.Exit(1)
+	}
+	log.Printf("unmounted filesystem at %s", flag.Arg(1))
 }
