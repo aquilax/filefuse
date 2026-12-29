@@ -1,0 +1,590 @@
+.:
+total 40
+-rw-rw-rw-  1 codespace codespace 2428 1798557868 README.md
+-rw-rw-rw-  1 codespace codespace  212 1798556919 TODO.md
+drwxrwxrwx+ 2 codespace codespace 4096 1798558036 examples
+-rw-rw-rw-  1 codespace root       141 1798557838 go.mod
+-rw-rw-rw-  1 codespace root       690 1798557838 go.sum
+-rw-rw-rw-  1 codespace codespace 8171 1798557983 index.go
+-rw-rw-rw-  1 codespace codespace 3604 1798557864 index_test.go
+-rw-rw-rw-  1 codespace codespace 3210 1798557793 main.go
+drwxrwxrwx+ 4 codespace codespace 4096 1798557971 vendor
+
+./examples:
+total 8
+-rw-rw-rw- 1 codespace codespace   0 1798558036 ls.txt
+-rw-rw-rw- 1 codespace codespace 197 1798557948 openindexer.txt
+-rw-rw-rw- 1 codespace codespace 100 1798557962 openindexer2.txt.gz
+
+./vendor:
+total 12
+drwxrwxrwx+ 3 codespace codespace 4096 1798557971 github.com
+drwxrwxrwx+ 3 codespace codespace 4096 1798557971 golang.org
+-rw-rw-rw-  1 codespace codespace  618 1798557971 modules.txt
+
+./vendor/github.com:
+total 4
+drwxrwxrwx+ 3 codespace codespace 4096 1798557971 hanwen
+
+./vendor/github.com/hanwen:
+total 4
+drwxrwxrwx+ 3 codespace codespace 4096 1798557971 go-fuse
+
+./vendor/github.com/hanwen/go-fuse:
+total 4
+drwxrwxrwx+ 6 codespace codespace 4096 1798557971 v3
+
+./vendor/github.com/hanwen/go-fuse/v3:
+total 24
+-rw-rw-rw-  1 codespace codespace 2667 1798557971 AUTHORS
+-rw-rw-rw-  1 codespace codespace 1502 1798557971 LICENSE
+drwxrwxrwx+ 2 codespace codespace 4096 1798557971 fs
+drwxrwxrwx+ 2 codespace codespace 4096 1798557971 fuse
+drwxrwxrwx+ 9 codespace codespace 4096 1798557971 internal
+drwxrwxrwx+ 2 codespace codespace 4096 1798557971 splice
+
+./vendor/github.com/hanwen/go-fuse/v3/fs:
+total 284
+-rw-rw-rw- 1 codespace codespace  1939 1798557971 README.md
+-rw-rw-rw- 1 codespace codespace 36806 1798557971 api.go
+-rw-rw-rw- 1 codespace codespace 39295 1798557971 bridge.go
+-rw-rw-rw- 1 codespace codespace  1694 1798557971 bridge_linux.go
+-rw-rw-rw- 1 codespace codespace   287 1798557971 bridge_nonlinux.go
+-rw-rw-rw- 1 codespace codespace   786 1798557971 constants.go
+-rw-rw-rw- 1 codespace codespace   176 1798557971 default.go
+-rw-rw-rw- 1 codespace codespace  2158 1798557971 dirstream.go
+-rw-rw-rw- 1 codespace codespace   301 1798557971 dirstream_darwin.go
+-rw-rw-rw- 1 codespace codespace  3521 1798557971 dirstream_loopback.go
+-rw-rw-rw- 1 codespace codespace   323 1798557971 dirstream_unix.go
+-rw-rw-rw- 1 codespace codespace  8878 1798557971 files.go
+-rw-rw-rw- 1 codespace codespace   808 1798557971 files_darwin.go
+-rw-rw-rw- 1 codespace codespace  1198 1798557971 files_linux.go
+-rw-rw-rw- 1 codespace codespace  1002 1798557971 files_openbsd.go
+-rw-rw-rw- 1 codespace codespace   800 1798557971 files_unix.go
+-rw-rw-rw- 1 codespace codespace 11385 1798557971 identitytable.go
+-rw-rw-rw- 1 codespace codespace 23437 1798557971 inode.go
+-rw-rw-rw- 1 codespace codespace  3150 1798557971 inode_children.go
+-rw-rw-rw- 1 codespace codespace  2352 1798557971 inode_parents.go
+-rw-rw-rw- 1 codespace codespace 21047 1798557971 loopback.go
+-rw-rw-rw- 1 codespace codespace  1057 1798557971 loopback_bsd.go
+-rw-rw-rw- 1 codespace codespace  2006 1798557971 loopback_darwin.go
+-rw-rw-rw- 1 codespace codespace  2793 1798557971 loopback_freebsd.go
+-rw-rw-rw- 1 codespace codespace  7525 1798557971 loopback_linux.go
+-rw-rw-rw- 1 codespace codespace  1019 1798557971 loopback_openbsd.go
+-rw-rw-rw- 1 codespace codespace   577 1798557971 loopback_unix.go
+-rw-rw-rw- 1 codespace codespace  1283 1798557971 loopback_xattr.go
+-rw-rw-rw- 1 codespace codespace  1201 1798557971 loopback_xattrfd.go
+-rw-rw-rw- 1 codespace codespace  5107 1798557971 mem.go
+-rw-rw-rw- 1 codespace codespace   292 1798557971 mem_linux.go
+-rw-rw-rw- 1 codespace codespace   250 1798557971 mem_unix.go
+-rw-rw-rw- 1 codespace codespace  5659 1798557971 memdir.go
+-rw-rw-rw- 1 codespace codespace   391 1798557971 mknod_other.go
+-rw-rw-rw- 1 codespace codespace  1307 1798557971 mount.go
+-rw-rw-rw- 1 codespace codespace   421 1798557971 setblocks.go
+-rw-rw-rw- 1 codespace codespace  2918 1798557971 syscall_at_linux.go
+
+./vendor/github.com/hanwen/go-fuse/v3/fuse:
+total 440
+-rw-rw-rw- 1 codespace codespace 23776 1798557971 api.go
+-rw-rw-rw- 1 codespace codespace  1955 1798557971 attr.go
+-rw-rw-rw- 1 codespace codespace  1283 1798557971 attr_linux.go
+-rw-rw-rw- 1 codespace codespace   675 1798557971 attr_openbsd.go
+-rw-rw-rw- 1 codespace codespace   511 1798557971 attr_stat.go
+-rw-rw-rw- 1 codespace codespace   735 1798557971 attr_unix.go
+-rw-rw-rw- 1 codespace codespace  1945 1798557971 bufferpool.go
+-rw-rw-rw- 1 codespace codespace   844 1798557971 constants.go
+-rw-rw-rw- 1 codespace codespace   300 1798557971 constants_bsd.go
+-rw-rw-rw- 1 codespace codespace   294 1798557971 constants_linux.go
+-rw-rw-rw- 1 codespace codespace   266 1798557971 constants_unix.go
+-rw-rw-rw- 1 codespace codespace  6102 1798557971 context.go
+-rw-rw-rw- 1 codespace codespace  5900 1798557971 defaultraw.go
+-rw-rw-rw- 1 codespace codespace  2581 1798557971 dev.go
+-rw-rw-rw- 1 codespace codespace  7147 1798557971 direntry.go
+-rw-rw-rw- 1 codespace codespace   444 1798557971 direntry_darwin.go
+-rw-rw-rw- 1 codespace codespace   383 1798557971 direntry_freebsd.go
+-rw-rw-rw- 1 codespace codespace   577 1798557971 direntry_linux.go
+-rw-rw-rw- 1 codespace codespace   426 1798557971 direntry_openbsd.go
+-rw-rw-rw- 1 codespace codespace  2549 1798557971 ext.go
+-rw-rw-rw- 1 codespace codespace  9591 1798557971 fusefd.go
+-rw-rw-rw- 1 codespace codespace  3483 1798557971 fusefd_linux.go
+-rw-rw-rw- 1 codespace codespace  1059 1798557971 fusefd_other.go
+-rw-rw-rw- 1 codespace codespace  1568 1798557971 misc.go
+-rw-rw-rw- 1 codespace codespace   111 1798557971 misc_darwin.go
+-rw-rw-rw- 1 codespace codespace   114 1798557971 misc_unix.go
+-rw-rw-rw- 1 codespace codespace  5164 1798557971 mount.go
+-rw-rw-rw- 1 codespace codespace  2750 1798557971 mount_darwin.go
+-rw-rw-rw- 1 codespace codespace  3588 1798557971 mount_freebsd.go
+-rw-rw-rw- 1 codespace codespace  7193 1798557971 mount_linux.go
+-rw-rw-rw- 1 codespace codespace  3399 1798557971 mount_openbsd.go
+-rw-rw-rw- 1 codespace codespace 11758 1798557971 notifier.go
+-rw-rw-rw- 1 codespace codespace  3259 1798557971 notify.go
+-rw-rw-rw- 1 codespace codespace   276 1798557971 notify_nolinux.go
+-rw-rw-rw- 1 codespace codespace  2362 1798557971 notify_server.go
+-rw-rw-rw- 1 codespace codespace 26396 1798557971 opcode.go
+-rw-rw-rw- 1 codespace codespace   674 1798557971 opcode_darwin.go
+-rw-rw-rw- 1 codespace codespace   648 1798557971 opcode_linux.go
+-rw-rw-rw- 1 codespace codespace  2323 1798557971 options.go
+-rw-rw-rw- 1 codespace codespace  2191 1798557971 passthrough_linux.go
+-rw-rw-rw- 1 codespace codespace  1479 1798557971 poll.go
+-rw-rw-rw- 1 codespace codespace  1197 1798557971 poll_darwin.go
+-rw-rw-rw- 1 codespace codespace   524 1798557971 poll_unix.go
+-rw-rw-rw- 1 codespace codespace 12475 1798557971 print.go
+-rw-rw-rw- 1 codespace codespace  1387 1798557971 print_darwin.go
+-rw-rw-rw- 1 codespace codespace    95 1798557971 print_freebsd.go
+-rw-rw-rw- 1 codespace codespace  2810 1798557971 print_linux.go
+-rw-rw-rw- 1 codespace codespace  1471 1798557971 print_unix.go
+-rw-rw-rw- 1 codespace codespace  9565 1798557971 protocol-server.go
+-rw-rw-rw- 1 codespace codespace  3013 1798557971 read.go
+-rw-rw-rw- 1 codespace codespace   563 1798557971 read_linux.go
+-rw-rw-rw- 1 codespace codespace   562 1798557971 read_unix.go
+-rw-rw-rw- 1 codespace codespace  9643 1798557971 request.go
+-rw-rw-rw- 1 codespace codespace   196 1798557971 request_bsd.go
+-rw-rw-rw- 1 codespace codespace   433 1798557971 request_darwin.go
+-rw-rw-rw- 1 codespace codespace   330 1798557971 request_linux.go
+-rw-rw-rw- 1 codespace codespace 19707 1798557971 server.go
+-rw-rw-rw- 1 codespace codespace   220 1798557971 splice_bsd.go
+-rw-rw-rw- 1 codespace codespace   354 1798557971 splice_darwin.go
+-rw-rw-rw- 1 codespace codespace  4364 1798557971 splice_linux.go
+-rw-rw-rw- 1 codespace codespace  2898 1798557971 syscall_darwin.go
+-rw-rw-rw- 1 codespace codespace   318 1798557971 syscall_linux.go
+-rw-rw-rw- 1 codespace codespace   883 1798557971 syscall_unix.go
+-rw-rw-rw- 1 codespace codespace   231 1798557971 typeprint.go
+-rw-rw-rw- 1 codespace codespace 18519 1798557971 types.go
+-rw-rw-rw- 1 codespace codespace   419 1798557971 types_bsd.go
+-rw-rw-rw- 1 codespace codespace  2865 1798557971 types_darwin.go
+-rw-rw-rw- 1 codespace codespace   793 1798557971 types_flock.go
+-rw-rw-rw- 1 codespace codespace   579 1798557971 types_freebsd.go
+-rw-rw-rw- 1 codespace codespace  1482 1798557971 types_linux.go
+-rw-rw-rw- 1 codespace codespace   549 1798557971 types_openbsd.go
+-rw-rw-rw- 1 codespace codespace  1285 1798557971 types_unix.go
+-rw-rw-rw- 1 codespace codespace  2109 1798557971 types_windows.go
+-rw-rw-rw- 1 codespace codespace   418 1798557971 writev.go
+
+./vendor/github.com/hanwen/go-fuse/v3/internal:
+total 32
+-rw-rw-rw-  1 codespace codespace 1556 1798557971 access.go
+drwxrwxrwx+ 2 codespace codespace 4096 1798557971 fallocate
+drwxrwxrwx+ 2 codespace codespace 4096 1798557971 ioctl
+drwxrwxrwx+ 2 codespace codespace 4096 1798557971 iov
+drwxrwxrwx+ 2 codespace codespace 4096 1798557971 openat
+drwxrwxrwx+ 2 codespace codespace 4096 1798557971 renameat
+drwxrwxrwx+ 2 codespace codespace 4096 1798557971 utimens
+drwxrwxrwx+ 2 codespace codespace 4096 1798557971 xattr
+
+./vendor/github.com/hanwen/go-fuse/v3/internal/fallocate:
+total 20
+-rw-rw-rw- 1 codespace codespace  338 1798557971 fallocate.go
+-rw-rw-rw- 1 codespace codespace 1644 1798557971 fallocate_darwin.go
+-rw-rw-rw- 1 codespace codespace  299 1798557971 fallocate_freebsd.go
+-rw-rw-rw- 1 codespace codespace  162 1798557971 fallocate_linux.go
+-rw-rw-rw- 1 codespace codespace  356 1798557971 fallocate_openbsd.go
+
+./vendor/github.com/hanwen/go-fuse/v3/internal/ioctl:
+total 4
+-rw-rw-rw- 1 codespace codespace 1330 1798557971 ioctl.go
+
+./vendor/github.com/hanwen/go-fuse/v3/internal/iov:
+total 4
+-rw-rw-rw- 1 codespace codespace 2884 1798557971 iov.go
+
+./vendor/github.com/hanwen/go-fuse/v3/internal/openat:
+total 20
+-rw-rw-rw- 1 codespace codespace 1258 1798557971 openat.go
+-rw-rw-rw- 1 codespace codespace  305 1798557971 openat_bsd.go
+-rw-rw-rw- 1 codespace codespace  287 1798557971 openat_darwin.go
+-rw-rw-rw- 1 codespace codespace  544 1798557971 openat_linux.go
+-rw-rw-rw- 1 codespace codespace  168 1798557971 openat_unix.go
+
+./vendor/github.com/hanwen/go-fuse/v3/internal/renameat:
+total 16
+-rw-rw-rw- 1 codespace codespace 387 1798557971 renameat.go
+-rw-rw-rw- 1 codespace codespace 510 1798557971 renameat_bsd.go
+-rw-rw-rw- 1 codespace codespace 679 1798557971 renameat_darwin.go
+-rw-rw-rw- 1 codespace codespace 271 1798557971 renameat_linux.go
+
+./vendor/github.com/hanwen/go-fuse/v3/internal/utimens:
+total 8
+-rw-rw-rw- 1 codespace codespace 1105 1798557971 utimens_darwin.go
+-rw-rw-rw- 1 codespace codespace  243 1798557971 utimens_linux.go
+
+./vendor/github.com/hanwen/go-fuse/v3/internal/xattr:
+total 24
+-rw-rw-rw- 1 codespace codespace 306 1798557971 constants_linux.go
+-rw-rw-rw- 1 codespace codespace 272 1798557971 constants_unix.go
+-rw-rw-rw- 1 codespace codespace 295 1798557971 constants_windows.go
+-rw-rw-rw- 1 codespace codespace 253 1798557971 xattr.go
+-rw-rw-rw- 1 codespace codespace 557 1798557971 xattr_freebsd.go
+-rw-rw-rw- 1 codespace codespace 298 1798557971 xattr_unix.go
+
+./vendor/github.com/hanwen/go-fuse/v3/splice:
+total 20
+-rw-rw-rw- 1 codespace codespace 1265 1798557971 copy.go
+-rw-rw-rw- 1 codespace codespace 1680 1798557971 pair.go
+-rw-rw-rw- 1 codespace codespace 2592 1798557971 pair_linux.go
+-rw-rw-rw- 1 codespace codespace 1562 1798557971 pool.go
+-rw-rw-rw- 1 codespace codespace 2246 1798557971 splice.go
+
+./vendor/golang.org:
+total 4
+drwxrwxrwx+ 3 codespace codespace 4096 1798557971 x
+
+./vendor/golang.org/x:
+total 4
+drwxrwxrwx+ 4 codespace codespace 4096 1798557971 sys
+
+./vendor/golang.org/x/sys:
+total 32
+-rw-rw-rw-  1 codespace codespace  1453 1798557971 LICENSE
+-rw-rw-rw-  1 codespace codespace  1303 1798557971 PATENTS
+drwxrwxrwx+ 2 codespace codespace 20480 1798557971 unix
+drwxrwxrwx+ 2 codespace codespace  4096 1798557971 windows
+
+./vendor/golang.org/x/sys/unix:
+total 7316
+-rw-rw-rw- 1 codespace codespace   8686 1798557971 README.md
+-rw-rw-rw- 1 codespace codespace   5156 1798557971 affinity_linux.go
+-rw-rw-rw- 1 codespace codespace    385 1798557971 aliases.go
+-rw-rw-rw- 1 codespace codespace    407 1798557971 asm_aix_ppc64.s
+-rw-rw-rw- 1 codespace codespace    696 1798557971 asm_bsd_386.s
+-rw-rw-rw- 1 codespace codespace    722 1798557971 asm_bsd_amd64.s
+-rw-rw-rw- 1 codespace codespace    686 1798557971 asm_bsd_arm.s
+-rw-rw-rw- 1 codespace codespace    709 1798557971 asm_bsd_arm64.s
+-rw-rw-rw- 1 codespace codespace    716 1798557971 asm_bsd_ppc64.s
+-rw-rw-rw- 1 codespace codespace    711 1798557971 asm_bsd_riscv64.s
+-rw-rw-rw- 1 codespace codespace   1470 1798557971 asm_linux_386.s
+-rw-rw-rw- 1 codespace codespace   1204 1798557971 asm_linux_amd64.s
+-rw-rw-rw- 1 codespace codespace   1136 1798557971 asm_linux_arm.s
+-rw-rw-rw- 1 codespace codespace   1102 1798557971 asm_linux_arm64.s
+-rw-rw-rw- 1 codespace codespace   1183 1798557971 asm_linux_loong64.s
+-rw-rw-rw- 1 codespace codespace   1164 1798557971 asm_linux_mips64x.s
+-rw-rw-rw- 1 codespace codespace   1165 1798557971 asm_linux_mipsx.s
+-rw-rw-rw- 1 codespace codespace    909 1798557971 asm_linux_ppc64x.s
+-rw-rw-rw- 1 codespace codespace   1041 1798557971 asm_linux_riscv64.s
+-rw-rw-rw- 1 codespace codespace   1142 1798557971 asm_linux_s390x.s
+-rw-rw-rw- 1 codespace codespace    677 1798557971 asm_openbsd_mips64.s
+-rw-rw-rw- 1 codespace codespace    423 1798557971 asm_solaris_amd64.s
+-rw-rw-rw- 1 codespace codespace  11433 1798557971 asm_zos_s390x.s
+-rw-rw-rw- 1 codespace codespace   1020 1798557971 auxv.go
+-rw-rw-rw- 1 codespace codespace    370 1798557971 auxv_unsupported.go
+-rw-rw-rw- 1 codespace codespace    680 1798557971 bluetooth_linux.go
+-rw-rw-rw- 1 codespace codespace  20419 1798557971 bpxsvc_zos.go
+-rw-rw-rw- 1 codespace codespace   8334 1798557971 bpxsvc_zos.s
+-rw-rw-rw- 1 codespace codespace   5131 1798557971 cap_freebsd.go
+-rw-rw-rw- 1 codespace codespace    318 1798557971 constants.go
+-rw-rw-rw- 1 codespace codespace    739 1798557971 dev_aix_ppc.go
+-rw-rw-rw- 1 codespace codespace    858 1798557971 dev_aix_ppc64.go
+-rw-rw-rw- 1 codespace codespace    747 1798557971 dev_darwin.go
+-rw-rw-rw- 1 codespace codespace   1030 1798557971 dev_dragonfly.go
+-rw-rw-rw- 1 codespace codespace   1013 1798557971 dev_freebsd.go
+-rw-rw-rw- 1 codespace codespace   1579 1798557971 dev_linux.go
+-rw-rw-rw- 1 codespace codespace    913 1798557971 dev_netbsd.go
+-rw-rw-rw- 1 codespace codespace    918 1798557971 dev_openbsd.go
+-rw-rw-rw- 1 codespace codespace    830 1798557971 dev_zos.go
+-rw-rw-rw- 1 codespace codespace   3085 1798557971 dirent.go
+-rw-rw-rw- 1 codespace codespace    330 1798557971 endian_big.go
+-rw-rw-rw- 1 codespace codespace    358 1798557971 endian_little.go
+-rw-rw-rw- 1 codespace codespace    645 1798557971 env_unix.go
+-rw-rw-rw- 1 codespace codespace   1075 1798557971 fcntl.go
+-rw-rw-rw- 1 codespace codespace    806 1798557971 fcntl_darwin.go
+-rw-rw-rw- 1 codespace codespace    436 1798557971 fcntl_linux_32bit.go
+-rw-rw-rw- 1 codespace codespace    753 1798557971 fdset.go
+-rw-rw-rw- 1 codespace codespace   1952 1798557971 gccgo.go
+-rw-rw-rw- 1 codespace codespace   1526 1798557971 gccgo_c.c
+-rw-rw-rw- 1 codespace codespace    436 1798557971 gccgo_linux_amd64.go
+-rw-rw-rw- 1 codespace codespace   4339 1798557971 ifreq_linux.go
+-rw-rw-rw- 1 codespace codespace  11577 1798557971 ioctl_linux.go
+-rw-rw-rw- 1 codespace codespace   2508 1798557971 ioctl_signed.go
+-rw-rw-rw- 1 codespace codespace   2570 1798557971 ioctl_unsigned.go
+-rw-rw-rw- 1 codespace codespace   2081 1798557971 ioctl_zos.go
+-rw-rw-rw- 1 codespace codespace   8317 1798557971 mkall.sh
+-rw-rw-rw- 1 codespace codespace  21457 1798557971 mkerrors.sh
+-rw-rw-rw- 1 codespace codespace    343 1798557971 mmap_nomremap.go
+-rw-rw-rw- 1 codespace codespace   1659 1798557971 mremap.go
+-rw-rw-rw- 1 codespace codespace    396 1798557971 pagesize_unix.go
+-rw-rw-rw- 1 codespace codespace   2385 1798557971 pledge_openbsd.go
+-rw-rw-rw- 1 codespace codespace    315 1798557971 ptrace_darwin.go
+-rw-rw-rw- 1 codespace codespace    284 1798557971 ptrace_ios.go
+-rw-rw-rw- 1 codespace codespace    629 1798557971 race.go
+-rw-rw-rw- 1 codespace codespace    553 1798557971 race0.go
+-rw-rw-rw- 1 codespace codespace    401 1798557971 readdirent_getdents.go
+-rw-rw-rw- 1 codespace codespace    705 1798557971 readdirent_getdirentries.go
+-rw-rw-rw- 1 codespace codespace   2581 1798557971 readv_unix.go
+-rw-rw-rw- 1 codespace codespace    544 1798557971 sockcmsg_dragonfly.go
+-rw-rw-rw- 1 codespace codespace   2658 1798557971 sockcmsg_linux.go
+-rw-rw-rw- 1 codespace codespace   3214 1798557971 sockcmsg_unix.go
+-rw-rw-rw- 1 codespace codespace   1233 1798557971 sockcmsg_unix_other.go
+-rw-rw-rw- 1 codespace codespace   1761 1798557971 sockcmsg_zos.go
+-rw-rw-rw- 1 codespace codespace   1601 1798557971 symaddr_zos_s390x.s
+-rw-rw-rw- 1 codespace codespace   2882 1798557971 syscall.go
+-rw-rw-rw- 1 codespace codespace  16480 1798557971 syscall_aix.go
+-rw-rw-rw- 1 codespace codespace   1304 1798557971 syscall_aix_ppc.go
+-rw-rw-rw- 1 codespace codespace   1950 1798557971 syscall_aix_ppc64.go
+-rw-rw-rw- 1 codespace codespace  15321 1798557971 syscall_bsd.go
+-rw-rw-rw- 1 codespace codespace  23373 1798557971 syscall_darwin.go
+-rw-rw-rw- 1 codespace codespace   1530 1798557971 syscall_darwin_amd64.go
+-rw-rw-rw- 1 codespace codespace   1447 1798557971 syscall_darwin_arm64.go
+-rw-rw-rw- 1 codespace codespace   1225 1798557971 syscall_darwin_libSystem.go
+-rw-rw-rw- 1 codespace codespace  11684 1798557971 syscall_dragonfly.go
+-rw-rw-rw- 1 codespace codespace   1276 1798557971 syscall_dragonfly_amd64.go
+-rw-rw-rw- 1 codespace codespace  15943 1798557971 syscall_freebsd.go
+-rw-rw-rw- 1 codespace codespace   1518 1798557971 syscall_freebsd_386.go
+-rw-rw-rw- 1 codespace codespace   1471 1798557971 syscall_freebsd_amd64.go
+-rw-rw-rw- 1 codespace codespace   1378 1798557971 syscall_freebsd_arm.go
+-rw-rw-rw- 1 codespace codespace   1345 1798557971 syscall_freebsd_arm64.go
+-rw-rw-rw- 1 codespace codespace   1347 1798557971 syscall_freebsd_riscv64.go
+-rw-rw-rw- 1 codespace codespace    651 1798557971 syscall_hurd.go
+-rw-rw-rw- 1 codespace codespace    447 1798557971 syscall_hurd_386.go
+-rw-rw-rw- 1 codespace codespace   1805 1798557971 syscall_illumos.go
+-rw-rw-rw- 1 codespace codespace  80165 1798557971 syscall_linux.go
+-rw-rw-rw- 1 codespace codespace   9098 1798557971 syscall_linux_386.go
+-rw-rw-rw- 1 codespace codespace    440 1798557971 syscall_linux_alarm.go
+-rw-rw-rw- 1 codespace codespace   5411 1798557971 syscall_linux_amd64.go
+-rw-rw-rw- 1 codespace codespace    290 1798557971 syscall_linux_amd64_gc.go
+-rw-rw-rw- 1 codespace codespace   7152 1798557971 syscall_linux_arm.go
+-rw-rw-rw- 1 codespace codespace   6198 1798557971 syscall_linux_arm64.go
+-rw-rw-rw- 1 codespace codespace    495 1798557971 syscall_linux_gc.go
+-rw-rw-rw- 1 codespace codespace    585 1798557971 syscall_linux_gc_386.go
+-rw-rw-rw- 1 codespace codespace    411 1798557971 syscall_linux_gc_arm.go
+-rw-rw-rw- 1 codespace codespace    986 1798557971 syscall_linux_gccgo_386.go
+-rw-rw-rw- 1 codespace codespace    596 1798557971 syscall_linux_gccgo_arm.go
+-rw-rw-rw- 1 codespace codespace   6904 1798557971 syscall_linux_loong64.go
+-rw-rw-rw- 1 codespace codespace   5966 1798557971 syscall_linux_mips64x.go
+-rw-rw-rw- 1 codespace codespace   5951 1798557971 syscall_linux_mipsx.go
+-rw-rw-rw- 1 codespace codespace   7016 1798557971 syscall_linux_ppc.go
+-rw-rw-rw- 1 codespace codespace   5097 1798557971 syscall_linux_ppc64x.go
+-rw-rw-rw- 1 codespace codespace   6356 1798557971 syscall_linux_riscv64.go
+-rw-rw-rw- 1 codespace codespace   9509 1798557971 syscall_linux_s390x.go
+-rw-rw-rw- 1 codespace codespace   4472 1798557971 syscall_linux_sparc64.go
+-rw-rw-rw- 1 codespace codespace  13005 1798557971 syscall_netbsd.go
+-rw-rw-rw- 1 codespace codespace    819 1798557971 syscall_netbsd_386.go
+-rw-rw-rw- 1 codespace codespace    814 1798557971 syscall_netbsd_amd64.go
+-rw-rw-rw- 1 codespace codespace    819 1798557971 syscall_netbsd_arm.go
+-rw-rw-rw- 1 codespace codespace    814 1798557971 syscall_netbsd_arm64.go
+-rw-rw-rw- 1 codespace codespace  11636 1798557971 syscall_openbsd.go
+-rw-rw-rw- 1 codespace codespace   1000 1798557971 syscall_openbsd_386.go
+-rw-rw-rw- 1 codespace codespace    990 1798557971 syscall_openbsd_amd64.go
+-rw-rw-rw- 1 codespace codespace   1000 1798557971 syscall_openbsd_arm.go
+-rw-rw-rw- 1 codespace codespace    990 1798557971 syscall_openbsd_arm64.go
+-rw-rw-rw- 1 codespace codespace   1128 1798557971 syscall_openbsd_libc.go
+-rw-rw-rw- 1 codespace codespace    955 1798557971 syscall_openbsd_mips64.go
+-rw-rw-rw- 1 codespace codespace    990 1798557971 syscall_openbsd_ppc64.go
+-rw-rw-rw- 1 codespace codespace    994 1798557971 syscall_openbsd_riscv64.go
+-rw-rw-rw- 1 codespace codespace  33790 1798557971 syscall_solaris.go
+-rw-rw-rw- 1 codespace codespace    593 1798557971 syscall_solaris_amd64.go
+-rw-rw-rw- 1 codespace codespace  17244 1798557971 syscall_unix.go
+-rw-rw-rw- 1 codespace codespace    640 1798557971 syscall_unix_gc.go
+-rw-rw-rw- 1 codespace codespace    786 1798557971 syscall_unix_gc_ppc64x.go
+-rw-rw-rw- 1 codespace codespace  88760 1798557971 syscall_zos_s390x.go
+-rw-rw-rw- 1 codespace codespace    521 1798557971 sysvshm_linux.go
+-rw-rw-rw- 1 codespace codespace   1456 1798557971 sysvshm_unix.go
+-rw-rw-rw- 1 codespace codespace    407 1798557971 sysvshm_unix_other.go
+-rw-rw-rw- 1 codespace codespace   2254 1798557971 timestruct.go
+-rw-rw-rw- 1 codespace codespace   1217 1798557971 unveil_openbsd.go
+-rw-rw-rw- 1 codespace codespace    345 1798557971 vgetrandom_linux.go
+-rw-rw-rw- 1 codespace codespace    292 1798557971 vgetrandom_unsupported.go
+-rw-rw-rw- 1 codespace codespace   5793 1798557971 xattr_bsd.go
+-rw-rw-rw- 1 codespace codespace  53675 1798557971 zerrors_aix_ppc.go
+-rw-rw-rw- 1 codespace codespace  53932 1798557971 zerrors_aix_ppc64.go
+-rw-rw-rw- 1 codespace codespace  90132 1798557971 zerrors_darwin_amd64.go
+-rw-rw-rw- 1 codespace codespace  90132 1798557971 zerrors_darwin_arm64.go
+-rw-rw-rw- 1 codespace codespace  72394 1798557971 zerrors_dragonfly_amd64.go
+-rw-rw-rw- 1 codespace codespace  81461 1798557971 zerrors_freebsd_386.go
+-rw-rw-rw- 1 codespace codespace  81347 1798557971 zerrors_freebsd_amd64.go
+-rw-rw-rw- 1 codespace codespace  81090 1798557971 zerrors_freebsd_arm.go
+-rw-rw-rw- 1 codespace codespace  81119 1798557971 zerrors_freebsd_arm64.go
+-rw-rw-rw- 1 codespace codespace  85759 1798557971 zerrors_freebsd_riscv64.go
+-rw-rw-rw- 1 codespace codespace 218869 1798557971 zerrors_linux.go
+-rw-rw-rw- 1 codespace codespace  36783 1798557971 zerrors_linux_386.go
+-rw-rw-rw- 1 codespace codespace  36795 1798557971 zerrors_linux_amd64.go
+-rw-rw-rw- 1 codespace codespace  36980 1798557971 zerrors_linux_arm.go
+-rw-rw-rw- 1 codespace codespace  36950 1798557971 zerrors_linux_arm64.go
+-rw-rw-rw- 1 codespace codespace  36483 1798557971 zerrors_linux_loong64.go
+-rw-rw-rw- 1 codespace codespace  37314 1798557971 zerrors_linux_mips.go
+-rw-rw-rw- 1 codespace codespace  37319 1798557971 zerrors_linux_mips64.go
+-rw-rw-rw- 1 codespace codespace  37329 1798557971 zerrors_linux_mips64le.go
+-rw-rw-rw- 1 codespace codespace  37324 1798557971 zerrors_linux_mipsle.go
+-rw-rw-rw- 1 codespace codespace  39447 1798557971 zerrors_linux_ppc.go
+-rw-rw-rw- 1 codespace codespace  39621 1798557971 zerrors_linux_ppc64.go
+-rw-rw-rw- 1 codespace codespace  39631 1798557971 zerrors_linux_ppc64le.go
+-rw-rw-rw- 1 codespace codespace  43627 1798557971 zerrors_linux_riscv64.go
+-rw-rw-rw- 1 codespace codespace  39345 1798557971 zerrors_linux_s390x.go
+-rw-rw-rw- 1 codespace codespace  41484 1798557971 zerrors_linux_sparc64.go
+-rw-rw-rw- 1 codespace codespace  74502 1798557971 zerrors_netbsd_386.go
+-rw-rw-rw- 1 codespace codespace  74084 1798557971 zerrors_netbsd_amd64.go
+-rw-rw-rw- 1 codespace codespace  73615 1798557971 zerrors_netbsd_arm.go
+-rw-rw-rw- 1 codespace codespace  74084 1798557971 zerrors_netbsd_arm64.go
+-rw-rw-rw- 1 codespace codespace  80435 1798557971 zerrors_openbsd_386.go
+-rw-rw-rw- 1 codespace codespace  80437 1798557971 zerrors_openbsd_amd64.go
+-rw-rw-rw- 1 codespace codespace  80425 1798557971 zerrors_openbsd_arm.go
+-rw-rw-rw- 1 codespace codespace  80437 1798557971 zerrors_openbsd_arm64.go
+-rw-rw-rw- 1 codespace codespace  80434 1798557971 zerrors_openbsd_mips64.go
+-rw-rw-rw- 1 codespace codespace  80394 1798557971 zerrors_openbsd_ppc64.go
+-rw-rw-rw- 1 codespace codespace  80356 1798557971 zerrors_openbsd_riscv64.go
+-rw-rw-rw- 1 codespace codespace  60420 1798557971 zerrors_solaris_amd64.go
+-rw-rw-rw- 1 codespace codespace  40409 1798557971 zerrors_zos_s390x.go
+-rw-rw-rw- 1 codespace codespace   1200 1798557971 zptrace_armnn_linux.go
+-rw-rw-rw- 1 codespace codespace    721 1798557971 zptrace_linux_arm64.go
+-rw-rw-rw- 1 codespace codespace   1390 1798557971 zptrace_mipsnn_linux.go
+-rw-rw-rw- 1 codespace codespace   1442 1798557971 zptrace_mipsnnle_linux.go
+-rw-rw-rw- 1 codespace codespace   1849 1798557971 zptrace_x86_linux.go
+-rw-rw-rw- 1 codespace codespace   9011 1798557971 zsymaddr_zos_s390x.s
+-rw-rw-rw- 1 codespace codespace  36534 1798557971 zsyscall_aix_ppc.go
+-rw-rw-rw- 1 codespace codespace  30758 1798557971 zsyscall_aix_ppc64.go
+-rw-rw-rw- 1 codespace codespace  43453 1798557971 zsyscall_aix_ppc64_gc.go
+-rw-rw-rw- 1 codespace codespace  31593 1798557971 zsyscall_aix_ppc64_gccgo.go
+-rw-rw-rw- 1 codespace codespace  73440 1798557971 zsyscall_darwin_amd64.go
+-rw-rw-rw- 1 codespace codespace  31880 1798557971 zsyscall_darwin_amd64.s
+-rw-rw-rw- 1 codespace codespace  73384 1798557971 zsyscall_darwin_arm64.go
+-rw-rw-rw- 1 codespace codespace  31810 1798557971 zsyscall_darwin_arm64.s
+-rw-rw-rw- 1 codespace codespace  39723 1798557971 zsyscall_dragonfly_amd64.go
+-rw-rw-rw- 1 codespace codespace  46177 1798557971 zsyscall_freebsd_386.go
+-rw-rw-rw- 1 codespace codespace  45979 1798557971 zsyscall_freebsd_amd64.go
+-rw-rw-rw- 1 codespace codespace  46211 1798557971 zsyscall_freebsd_arm.go
+-rw-rw-rw- 1 codespace codespace  45979 1798557971 zsyscall_freebsd_arm64.go
+-rw-rw-rw- 1 codespace codespace  45985 1798557971 zsyscall_freebsd_riscv64.go
+-rw-rw-rw- 1 codespace codespace   2698 1798557971 zsyscall_illumos_amd64.go
+-rw-rw-rw- 1 codespace codespace  56468 1798557971 zsyscall_linux.go
+-rw-rw-rw- 1 codespace codespace  12397 1798557971 zsyscall_linux_386.go
+-rw-rw-rw- 1 codespace codespace  16895 1798557971 zsyscall_linux_amd64.go
+-rw-rw-rw- 1 codespace codespace  15982 1798557971 zsyscall_linux_arm.go
+-rw-rw-rw- 1 codespace codespace  14562 1798557971 zsyscall_linux_arm64.go
+-rw-rw-rw- 1 codespace codespace  12914 1798557971 zsyscall_linux_loong64.go
+-rw-rw-rw- 1 codespace codespace  17163 1798557971 zsyscall_linux_mips.go
+-rw-rw-rw- 1 codespace codespace  16664 1798557971 zsyscall_linux_mips64.go
+-rw-rw-rw- 1 codespace codespace  16396 1798557971 zsyscall_linux_mips64le.go
+-rw-rw-rw- 1 codespace codespace  17167 1798557971 zsyscall_linux_mipsle.go
+-rw-rw-rw- 1 codespace codespace  17239 1798557971 zsyscall_linux_ppc.go
+-rw-rw-rw- 1 codespace codespace  18218 1798557971 zsyscall_linux_ppc64.go
+-rw-rw-rw- 1 codespace codespace  18222 1798557971 zsyscall_linux_ppc64le.go
+-rw-rw-rw- 1 codespace codespace  14545 1798557971 zsyscall_linux_riscv64.go
+-rw-rw-rw- 1 codespace codespace  12401 1798557971 zsyscall_linux_s390x.go
+-rw-rw-rw- 1 codespace codespace  16825 1798557971 zsyscall_linux_sparc64.go
+-rw-rw-rw- 1 codespace codespace  45185 1798557971 zsyscall_netbsd_386.go
+-rw-rw-rw- 1 codespace codespace  44992 1798557971 zsyscall_netbsd_amd64.go
+-rw-rw-rw- 1 codespace codespace  45190 1798557971 zsyscall_netbsd_arm.go
+-rw-rw-rw- 1 codespace codespace  44992 1798557971 zsyscall_netbsd_arm64.go
+-rw-rw-rw- 1 codespace codespace  61818 1798557971 zsyscall_openbsd_386.go
+-rw-rw-rw- 1 codespace codespace  28301 1798557971 zsyscall_openbsd_386.s
+-rw-rw-rw- 1 codespace codespace  61635 1798557971 zsyscall_openbsd_amd64.go
+-rw-rw-rw- 1 codespace codespace  28303 1798557971 zsyscall_openbsd_amd64.s
+-rw-rw-rw- 1 codespace codespace  61843 1798557971 zsyscall_openbsd_arm.go
+-rw-rw-rw- 1 codespace codespace  28301 1798557971 zsyscall_openbsd_arm.s
+-rw-rw-rw- 1 codespace codespace  61635 1798557971 zsyscall_openbsd_arm64.go
+-rw-rw-rw- 1 codespace codespace  28303 1798557971 zsyscall_openbsd_arm64.s
+-rw-rw-rw- 1 codespace codespace  61638 1798557971 zsyscall_openbsd_mips64.go
+-rw-rw-rw- 1 codespace codespace  28304 1798557971 zsyscall_openbsd_mips64.s
+-rw-rw-rw- 1 codespace codespace  61635 1798557971 zsyscall_openbsd_ppc64.go
+-rw-rw-rw- 1 codespace codespace  29161 1798557971 zsyscall_openbsd_ppc64.s
+-rw-rw-rw- 1 codespace codespace  61641 1798557971 zsyscall_openbsd_riscv64.go
+-rw-rw-rw- 1 codespace codespace  28305 1798557971 zsyscall_openbsd_riscv64.s
+-rw-rw-rw- 1 codespace codespace  64967 1798557971 zsyscall_solaris_amd64.go
+-rw-rw-rw- 1 codespace codespace  90288 1798557971 zsyscall_zos_s390x.go
+-rw-rw-rw- 1 codespace codespace  12218 1798557971 zsysctl_openbsd_386.go
+-rw-rw-rw- 1 codespace codespace  12220 1798557971 zsysctl_openbsd_amd64.go
+-rw-rw-rw- 1 codespace codespace  12218 1798557971 zsysctl_openbsd_arm.go
+-rw-rw-rw- 1 codespace codespace  12220 1798557971 zsysctl_openbsd_arm64.go
+-rw-rw-rw- 1 codespace codespace  12221 1798557971 zsysctl_openbsd_mips64.go
+-rw-rw-rw- 1 codespace codespace  12220 1798557971 zsysctl_openbsd_ppc64.go
+-rw-rw-rw- 1 codespace codespace  12259 1798557971 zsysctl_openbsd_riscv64.go
+-rw-rw-rw- 1 codespace codespace  18270 1798557971 zsysnum_darwin_amd64.go
+-rw-rw-rw- 1 codespace codespace  18189 1798557971 zsysnum_darwin_arm64.go
+-rw-rw-rw- 1 codespace codespace  28272 1798557971 zsysnum_dragonfly_amd64.go
+-rw-rw-rw- 1 codespace codespace  36960 1798557971 zsysnum_freebsd_386.go
+-rw-rw-rw- 1 codespace codespace  36962 1798557971 zsysnum_freebsd_amd64.go
+-rw-rw-rw- 1 codespace codespace  36960 1798557971 zsysnum_freebsd_arm.go
+-rw-rw-rw- 1 codespace codespace  36962 1798557971 zsysnum_freebsd_arm64.go
+-rw-rw-rw- 1 codespace codespace  36964 1798557971 zsysnum_freebsd_riscv64.go
+-rw-rw-rw- 1 codespace codespace  18552 1798557971 zsysnum_linux_386.go
+-rw-rw-rw- 1 codespace codespace  13593 1798557971 zsysnum_linux_amd64.go
+-rw-rw-rw- 1 codespace codespace  17132 1798557971 zsysnum_linux_arm.go
+-rw-rw-rw- 1 codespace codespace  11607 1798557971 zsysnum_linux_arm64.go
+-rw-rw-rw- 1 codespace codespace  11495 1798557971 zsysnum_linux_loong64.go
+-rw-rw-rw- 1 codespace codespace  18465 1798557971 zsysnum_linux_mips.go
+-rw-rw-rw- 1 codespace codespace  13726 1798557971 zsysnum_linux_mips64.go
+-rw-rw-rw- 1 codespace codespace  13732 1798557971 zsysnum_linux_mips64le.go
+-rw-rw-rw- 1 codespace codespace  18471 1798557971 zsysnum_linux_mipsle.go
+-rw-rw-rw- 1 codespace codespace  18187 1798557971 zsysnum_linux_ppc.go
+-rw-rw-rw- 1 codespace codespace  14953 1798557971 zsysnum_linux_ppc64.go
+-rw-rw-rw- 1 codespace codespace  14959 1798557971 zsysnum_linux_ppc64le.go
+-rw-rw-rw- 1 codespace codespace  11635 1798557971 zsysnum_linux_riscv64.go
+-rw-rw-rw- 1 codespace codespace  13810 1798557971 zsysnum_linux_s390x.go
+-rw-rw-rw- 1 codespace codespace  14275 1798557971 zsysnum_linux_sparc64.go
+-rw-rw-rw- 1 codespace codespace  26342 1798557971 zsysnum_netbsd_386.go
+-rw-rw-rw- 1 codespace codespace  26344 1798557971 zsysnum_netbsd_amd64.go
+-rw-rw-rw- 1 codespace codespace  26342 1798557971 zsysnum_netbsd_arm.go
+-rw-rw-rw- 1 codespace codespace  26329 1798557971 zsysnum_netbsd_arm64.go
+-rw-rw-rw- 1 codespace codespace  18335 1798557971 zsysnum_openbsd_386.go
+-rw-rw-rw- 1 codespace codespace  18337 1798557971 zsysnum_openbsd_amd64.go
+-rw-rw-rw- 1 codespace codespace  18335 1798557971 zsysnum_openbsd_arm.go
+-rw-rw-rw- 1 codespace codespace  18252 1798557971 zsysnum_openbsd_arm64.go
+-rw-rw-rw- 1 codespace codespace  18480 1798557971 zsysnum_openbsd_mips64.go
+-rw-rw-rw- 1 codespace codespace  18191 1798557971 zsysnum_openbsd_ppc64.go
+-rw-rw-rw- 1 codespace codespace  18254 1798557971 zsysnum_openbsd_riscv64.go
+-rw-rw-rw- 1 codespace codespace 150072 1798557971 zsysnum_zos_s390x.go
+-rw-rw-rw- 1 codespace codespace   5031 1798557971 ztypes_aix_ppc.go
+-rw-rw-rw- 1 codespace codespace   5103 1798557971 ztypes_aix_ppc64.go
+-rw-rw-rw- 1 codespace codespace  13970 1798557971 ztypes_darwin_amd64.go
+-rw-rw-rw- 1 codespace codespace  13970 1798557971 ztypes_darwin_arm64.go
+-rw-rw-rw- 1 codespace codespace   7071 1798557971 ztypes_dragonfly_amd64.go
+-rw-rw-rw- 1 codespace codespace   9881 1798557971 ztypes_freebsd_386.go
+-rw-rw-rw- 1 codespace codespace   9936 1798557971 ztypes_freebsd_amd64.go
+-rw-rw-rw- 1 codespace codespace   9756 1798557971 ztypes_freebsd_arm.go
+-rw-rw-rw- 1 codespace codespace   9642 1798557971 ztypes_freebsd_arm64.go
+-rw-rw-rw- 1 codespace codespace   9713 1798557971 ztypes_freebsd_riscv64.go
+-rw-rw-rw- 1 codespace codespace 268975 1798557971 ztypes_linux.go
+-rw-rw-rw- 1 codespace codespace  13433 1798557971 ztypes_linux_386.go
+-rw-rw-rw- 1 codespace codespace  13606 1798557971 ztypes_linux_amd64.go
+-rw-rw-rw- 1 codespace codespace  13376 1798557971 ztypes_linux_arm.go
+-rw-rw-rw- 1 codespace codespace  13250 1798557971 ztypes_linux_arm64.go
+-rw-rw-rw- 1 codespace codespace  13271 1798557971 ztypes_linux_loong64.go
+-rw-rw-rw- 1 codespace codespace  13438 1798557971 ztypes_linux_mips.go
+-rw-rw-rw- 1 codespace codespace  13307 1798557971 ztypes_linux_mips64.go
+-rw-rw-rw- 1 codespace codespace  13313 1798557971 ztypes_linux_mips64le.go
+-rw-rw-rw- 1 codespace codespace  13444 1798557971 ztypes_linux_mipsle.go
+-rw-rw-rw- 1 codespace codespace  13624 1798557971 ztypes_linux_ppc.go
+-rw-rw-rw- 1 codespace codespace  13448 1798557971 ztypes_linux_ppc64.go
+-rw-rw-rw- 1 codespace codespace  13454 1798557971 ztypes_linux_ppc64le.go
+-rw-rw-rw- 1 codespace codespace  16111 1798557971 ztypes_linux_riscv64.go
+-rw-rw-rw- 1 codespace codespace  13750 1798557971 ztypes_linux_s390x.go
+-rw-rw-rw- 1 codespace codespace  13305 1798557971 ztypes_linux_sparc64.go
+-rw-rw-rw- 1 codespace codespace   9691 1798557971 ztypes_netbsd_386.go
+-rw-rw-rw- 1 codespace codespace   9881 1798557971 ztypes_netbsd_amd64.go
+-rw-rw-rw- 1 codespace codespace   9818 1798557971 ztypes_netbsd_arm.go
+-rw-rw-rw- 1 codespace codespace   9881 1798557971 ztypes_netbsd_arm64.go
+-rw-rw-rw- 1 codespace codespace   9463 1798557971 ztypes_openbsd_386.go
+-rw-rw-rw- 1 codespace codespace   9467 1798557971 ztypes_openbsd_amd64.go
+-rw-rw-rw- 1 codespace codespace   9602 1798557971 ztypes_openbsd_arm.go
+-rw-rw-rw- 1 codespace codespace   9484 1798557971 ztypes_openbsd_arm64.go
+-rw-rw-rw- 1 codespace codespace   9485 1798557971 ztypes_openbsd_mips64.go
+-rw-rw-rw- 1 codespace codespace   9507 1798557971 ztypes_openbsd_ppc64.go
+-rw-rw-rw- 1 codespace codespace   9509 1798557971 ztypes_openbsd_riscv64.go
+-rw-rw-rw- 1 codespace codespace   7711 1798557971 ztypes_solaris_amd64.go
+-rw-rw-rw- 1 codespace codespace   8918 1798557971 ztypes_zos_s390x.go
+
+./vendor/golang.org/x/sys/windows:
+total 1584
+-rw-rw-rw- 1 codespace codespace    310 1798557971 aliases.go
+-rw-rw-rw- 1 codespace codespace  10522 1798557971 dll_windows.go
+-rw-rw-rw- 1 codespace codespace   1367 1798557971 env_windows.go
+-rw-rw-rw- 1 codespace codespace    825 1798557971 eventlog.go
+-rw-rw-rw- 1 codespace codespace   7513 1798557971 exec_windows.go
+-rw-rw-rw- 1 codespace codespace   1405 1798557971 memory_windows.go
+-rw-rw-rw- 1 codespace codespace   2168 1798557971 mkerrors.bash
+-rw-rw-rw- 1 codespace codespace   1382 1798557971 mkknownfolderids.bash
+-rw-rw-rw- 1 codespace codespace    367 1798557971 mksyscall.go
+-rw-rw-rw- 1 codespace codespace    591 1798557971 race.go
+-rw-rw-rw- 1 codespace codespace    454 1798557971 race0.go
+-rw-rw-rw- 1 codespace codespace  55986 1798557971 security_windows.go
+-rw-rw-rw- 1 codespace codespace  10503 1798557971 service.go
+-rw-rw-rw- 1 codespace codespace  68854 1798557971 setupapi_windows.go
+-rw-rw-rw- 1 codespace codespace    504 1798557971 str.go
+-rw-rw-rw- 1 codespace codespace   3238 1798557971 syscall.go
+-rw-rw-rw- 1 codespace codespace  88789 1798557971 syscall_windows.go
+-rw-rw-rw- 1 codespace codespace 129500 1798557971 types_windows.go
+-rw-rw-rw- 1 codespace codespace    875 1798557971 types_windows_386.go
+-rw-rw-rw- 1 codespace codespace    817 1798557971 types_windows_amd64.go
+-rw-rw-rw- 1 codespace codespace    875 1798557971 types_windows_arm.go
+-rw-rw-rw- 1 codespace codespace    817 1798557971 types_windows_arm64.go
+-rw-rw-rw- 1 codespace codespace 945502 1798557971 zerrors_windows.go
+-rw-rw-rw- 1 codespace codespace  19145 1798557971 zknownfolderids_windows.go
+-rw-rw-rw- 1 codespace codespace 209178 1798557971 zsyscall_windows.go

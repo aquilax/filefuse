@@ -1,12 +1,13 @@
 package main
 
 import (
-	"bufio"
 	"context"
+	"flag"
 	"fmt"
 	"os"
 	"os/signal"
 	"path"
+	"sort"
 	"strings"
 	"syscall"
 
@@ -16,80 +17,120 @@ import (
 
 type indexRoot struct {
 	fs.Inode
-	indexFile string
+	entries []indexEntry
+}
+
+type virtualNode struct {
+	fs.Inode
+	attr fuse.Attr
+}
+
+func (n *virtualNode) Getattr(_ context.Context, _ fs.FileHandle, out *fuse.AttrOut) syscall.Errno {
+	out.Attr = n.attr
+	return 0
+}
+
+func (n *virtualNode) Read(_ context.Context, _ fs.FileHandle, _ []byte, _ int64) (fuse.ReadResult, syscall.Errno) {
+	return fuse.ReadResultData(nil), 0
 }
 
 func (r *indexRoot) OnAdd(ctx context.Context) {
-	f, err := os.Open(r.indexFile)
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "failed to open index: %v\n", err)
+	directories := make(map[string]bool)
+	for _, entry := range r.entries {
+		if entry.IsDir {
+			directories[entry.Path] = true
+		}
+		for parent := path.Dir(entry.Path); parent != "." && parent != "/"; parent = path.Dir(parent) {
+			directories[parent] = true
+		}
+	}
+	sort.SliceStable(r.entries, func(i, j int) bool {
+		return strings.Count(r.entries[i].Path, "/") < strings.Count(r.entries[j].Path, "/")
+	})
+	for _, entry := range r.entries {
+		entry.IsDir = directories[entry.Path]
+		addEntry(ctx, &r.Inode, entry)
+	}
+}
+
+func addEntry(ctx context.Context, root *fs.Inode, entry indexEntry) {
+	clean, ok := cleanPath(entry.Path)
+	if !ok {
 		return
 	}
-	defer f.Close()
+	parts := strings.Split(clean, "/")
+	parent := root
+	for _, part := range parts[:len(parts)-1] {
+		parent = getOrAddNode(ctx, parent, part, true, indexEntry{Path: part, IsDir: true})
+	}
+	getOrAddNode(ctx, parent, parts[len(parts)-1], entry.IsDir, entry)
+}
 
-	scanner := bufio.NewScanner(f)
-	for scanner.Scan() {
-		raw := strings.TrimSpace(scanner.Text())
-		if raw == "" || raw == "." || raw == "./" {
-			continue
+func getOrAddNode(ctx context.Context, parent *fs.Inode, name string, isDir bool, entry indexEntry) *fs.Inode {
+	if child := parent.GetChild(name); child != nil {
+		if node, ok := child.Operations().(*virtualNode); ok {
+			applyMetadata(&node.attr, entry)
 		}
+		return child
+	}
+	mode := uint32(fuse.S_IFREG | 0444)
+	if isDir {
+		mode = uint32(fuse.S_IFDIR | 0555)
+	}
+	node := &virtualNode{attr: fuse.Attr{Mode: mode}}
+	applyMetadata(&node.attr, entry)
+	child := parent.NewPersistentInode(ctx, node, fs.StableAttr{Mode: mode})
+	parent.AddChild(name, child, false)
+	return child
+}
 
-		isDir := strings.HasSuffix(raw, "/")
-		clean := strings.TrimPrefix(raw, "./")
-		clean = strings.Trim(clean, "/")
-		if clean == "" {
-			continue
-		}
-
-		dirPath, base := path.Split(clean)
-		parent := &r.Inode
-
-		// Create intermediate directories
-		if dirPath != "" {
-			for _, part := range strings.Split(strings.Trim(dirPath, "/"), "/") {
-				ch := parent.GetChild(part)
-				if ch == nil {
-					ch = parent.NewPersistentInode(ctx, &fs.Inode{}, fs.StableAttr{Mode: fuse.S_IFDIR})
-					parent.AddChild(part, ch, false)
-				}
-				parent = ch
-			}
-		}
-
-		// Create leaf node (directory or empty 0-byte file)
-		if parent.GetChild(base) == nil {
-			if isDir {
-				ch := parent.NewPersistentInode(ctx, &fs.Inode{}, fs.StableAttr{Mode: fuse.S_IFDIR})
-				parent.AddChild(base, ch, false)
-			} else {
-				ch := parent.NewPersistentInode(ctx, &fs.MemRegularFile{Data: nil}, fs.StableAttr{Mode: fuse.S_IFREG})
-				parent.AddChild(base, ch, false)
-			}
-		}
+func applyMetadata(attr *fuse.Attr, entry indexEntry) {
+	if entry.HasSize {
+		attr.Size = entry.Size
+	}
+	if entry.HasModTime {
+		attr.SetTimes(nil, &entry.ModTime, nil)
 	}
 }
 
 func main() {
-	if len(os.Args) < 3 {
-		fmt.Fprintf(os.Stderr, "Usage: %s <index.txt> <mountpoint>\n", os.Args[0])
-		os.Exit(1)
+	format := flag.String("format", "", "input format: paths, find, ls, lftp, or opendirindexer")
+	baseURL := flag.String("base-url", "", "source URL prefix for opendirindexer input")
+	flag.Usage = func() {
+		fmt.Fprintf(flag.CommandLine.Output(), "Usage: %s --format FORMAT [--base-url URL] <index-or-archive> <mountpoint>\n", os.Args[0])
+		flag.PrintDefaults()
+	}
+	flag.Parse()
+	if *format == "" || flag.NArg() != 2 {
+		flag.Usage()
+		os.Exit(2)
+	}
+	if *format != "opendirindexer" && *baseURL != "" {
+		fmt.Fprintln(os.Stderr, "--base-url is only valid with --format opendirindexer")
+		os.Exit(2)
 	}
 
-	os.MkdirAll(os.Args[2], 0755)
-	root := &indexRoot{indexFile: os.Args[1]}
-	server, err := fs.Mount(os.Args[2], root, &fs.Options{})
+	entries, err := loadIndex(flag.Arg(0), *format, *baseURL)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "failed to read index: %v\n", err)
+		os.Exit(1)
+	}
+	if err := os.MkdirAll(flag.Arg(1), 0755); err != nil {
+		fmt.Fprintf(os.Stderr, "failed to create mountpoint: %v\n", err)
+		os.Exit(1)
+	}
+	root := &indexRoot{entries: entries}
+	server, err := fs.Mount(flag.Arg(1), root, &fs.Options{})
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Mount failed: %v\n", err)
 		os.Exit(1)
 	}
 
-	// Unmount cleanly on Ctrl+C / SIGTERM
 	c := make(chan os.Signal, 1)
 	signal.Notify(c, os.Interrupt, syscall.SIGTERM)
 	go func() {
 		<-c
 		server.Unmount()
 	}()
-
 	server.Wait()
 }
