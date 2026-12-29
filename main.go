@@ -95,7 +95,7 @@ func applyMetadata(attr *fuse.Attr, entry indexEntry) {
 }
 
 func main() {
-	format := flag.String("format", "", "input format: paths, find, ls, lftp, or opendirindexer (oi)")
+	format := flag.String("format", "", "input format: paths, find, ls, lftp, ncdu, or opendirindexer (oi)")
 	flag.Usage = func() {
 		fmt.Fprintf(flag.CommandLine.Output(), "Usage: %s --format FORMAT <index-or-archive> <mountpoint>\n", os.Args[0])
 		flag.PrintDefaults()

@@ -48,6 +48,50 @@ func TestParseIndexerURLRejectsTraversal(t *testing.T) {
 	}
 }
 
+func TestParseNCDUExport(t *testing.T) {
+	input := `[
+		1, 2, {"progname":"ncdu"},
+		[
+			{"name":"/srv/data","asize":4096,"mtime":1700000000.5},
+			{"name":"file.bin","asize":42,"dsize":4096,"mtime":1700000001},
+			[
+				{"name":"subdir","asize":512},
+				{"name":"nested.txt","asize":9}
+			]
+		]
+	]`
+	entries, err := parseDump(bytes.NewBufferString(input), "ncdu", "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(entries) != 4 {
+		t.Fatalf("got %d entries, want 4: %#v", len(entries), entries)
+	}
+	if entries[0].Path != "srv/data" || !entries[0].IsDir || entries[0].Size != 4096 ||
+		!entries[0].HasModTime || entries[0].ModTime.Unix() != 1700000000 ||
+		entries[0].ModTime.Nanosecond() != 500000000 {
+		t.Fatalf("unexpected root metadata: %#v", entries[0])
+	}
+	if entries[1].Path != "srv/data/file.bin" || entries[1].IsDir || entries[1].Size != 42 {
+		t.Fatalf("unexpected file entry: %#v", entries[1])
+	}
+	if entries[2].Path != "srv/data/subdir" || !entries[2].IsDir ||
+		entries[3].Path != "srv/data/subdir/nested.txt" || entries[3].IsDir {
+		t.Fatalf("unexpected nested entries: %#v", entries[2:])
+	}
+}
+
+func TestParseNCDURejectsUnsupportedVersionAndTraversal(t *testing.T) {
+	for _, input := range []string{
+		`[2,0,{},[{"name":"/root"}]]`,
+		`[1,0,{},[{"name":"/root"}, {"name":"../outside"}]]`,
+	} {
+		if _, err := parseDump(bytes.NewBufferString(input), "ncdu", ""); err == nil {
+			t.Errorf("parseDump(%q) succeeded, want an error", input)
+		}
+	}
+}
+
 func TestLoadArchiveAndGzip(t *testing.T) {
 	dir := t.TempDir()
 	dump := "file\t9\t1700000000\tf\n"

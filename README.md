@@ -20,6 +20,9 @@ filefuse --format FORMAT <dump-or-archive> <mountpoint>
 * `lftp`: one path per line, such as the output of lftp's `find` command.
 * `opendirindexer` (alias `oi`): one absolute URL per line. Each URL's hostname
   becomes a top-level directory, followed by its path.
+* `ncdu`: an ncdu JSON export. The exported root directory and its descendants
+  become the mounted tree; apparent file sizes and modification times are
+  preserved when present.
 
 ## Generate dumps
 
@@ -42,6 +45,14 @@ GNU ls output includes size and modification time:
 ```sh
 ls -lR --time-style=+%s . > ls.txt
 filefuse --format ls ls.txt /mnt/files
+```
+
+Use ncdu's `-o` option to scan a directory and write its JSON export to a file.
+The export is written to the current directory in this example:
+
+```sh
+ncdu -o directory-export.json /path/to/directory
+filefuse --format ncdu directory-export.json /mnt/files
 ```
 
 For an FTP server, save lftp's recursive path listing:
