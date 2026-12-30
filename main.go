@@ -11,7 +11,6 @@ import (
 	"sort"
 	"strings"
 	"syscall"
-	"time"
 
 	"github.com/hanwen/go-fuse/v3/fs"
 	"github.com/hanwen/go-fuse/v3/fuse"
@@ -117,11 +116,8 @@ func main() {
 		os.Exit(1)
 	}
 	root := &indexRoot{entries: entries}
-	noCache := time.Duration(0)
 	server, err := fs.Mount(flag.Arg(1), root, &fs.Options{
-		MountOptions: fuse.MountOptions{DisableReadDirPlus: true, Debug: *debug},
-		EntryTimeout: &noCache,
-		AttrTimeout:  &noCache,
+		MountOptions: fuse.MountOptions{Debug: *debug},
 	})
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Mount failed: %v\n", err)
