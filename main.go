@@ -11,6 +11,7 @@ import (
 	"sort"
 	"strings"
 	"syscall"
+	"time"
 
 	"github.com/hanwen/go-fuse/v3/fs"
 	"github.com/hanwen/go-fuse/v3/fuse"
@@ -96,6 +97,7 @@ func applyMetadata(attr *fuse.Attr, entry indexEntry) {
 
 func main() {
 	format := flag.String("format", "", "input format: paths, find, ls, lftp, ncdu, or opendirindexer (oi)")
+	debug := flag.Bool("debug", false, "enable verbose FUSE request logging")
 	flag.Usage = func() {
 		fmt.Fprintf(flag.CommandLine.Output(), "Usage: %s --format FORMAT <index-or-archive> <mountpoint>\n", os.Args[0])
 		flag.PrintDefaults()
@@ -115,7 +117,12 @@ func main() {
 		os.Exit(1)
 	}
 	root := &indexRoot{entries: entries}
-	server, err := fs.Mount(flag.Arg(1), root, &fs.Options{})
+	noCache := time.Duration(0)
+	server, err := fs.Mount(flag.Arg(1), root, &fs.Options{
+		MountOptions: fuse.MountOptions{DisableReadDirPlus: true, Debug: *debug},
+		EntryTimeout: &noCache,
+		AttrTimeout:  &noCache,
+	})
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Mount failed: %v\n", err)
 		os.Exit(1)
