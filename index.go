@@ -163,9 +163,11 @@ func parseDump(reader io.Reader, format, prefix string) ([]indexEntry, error) {
 		}
 		var entry indexEntry
 		switch format {
-		case "paths", "lftp":
+		case "paths":
 			entry.Path = strings.TrimSuffix(raw, "/")
 			entry.IsDir = strings.HasSuffix(raw, "/")
+		case "lftp":
+			entry, err = parseLFTPLine(raw)
 		case "find":
 			entry, err = parseFindLine(raw)
 		case "ls":
@@ -195,6 +197,45 @@ func parseDump(reader io.Reader, format, prefix string) ([]indexEntry, error) {
 		return nil, err
 	}
 	return entries, nil
+}
+
+func parseLFTPLine(line string) (indexEntry, error) {
+	fields := strings.Fields(line)
+	if len(fields) >= 6 && strings.ContainsRune("-dcbpls", rune(fields[0][0])) {
+		for dateIndex := 2; dateIndex+2 < len(fields); dateIndex++ {
+			modTime, err := parseLFTPTime(fields[dateIndex], fields[dateIndex+1])
+			if err != nil {
+				continue
+			}
+			size, err := strconv.ParseUint(fields[dateIndex-1], 10, 64)
+			if err != nil {
+				return indexEntry{}, fmt.Errorf("invalid size %q", fields[dateIndex-1])
+			}
+			name := strings.Join(fields[dateIndex+2:], " ")
+			return indexEntry{
+				Path:       strings.TrimSuffix(name, "/"),
+				IsDir:      fields[0][0] == 'd' || strings.HasSuffix(name, "/"),
+				Size:       size,
+				HasSize:    true,
+				ModTime:    modTime,
+				HasModTime: true,
+			}, nil
+		}
+	}
+
+	return indexEntry{
+		Path:  strings.TrimSuffix(line, "/"),
+		IsDir: strings.HasSuffix(line, "/"),
+	}, nil
+}
+
+func parseLFTPTime(date, clock string) (time.Time, error) {
+	for _, layout := range []string{"2006-01-02 15:04:05", "2006-01-02 15:04"} {
+		if modTime, err := time.ParseInLocation(layout, date+" "+clock, time.Local); err == nil {
+			return modTime, nil
+		}
+	}
+	return time.Time{}, fmt.Errorf("invalid lftp timestamp %q %q", date, clock)
 }
 
 type ncduInfo struct {

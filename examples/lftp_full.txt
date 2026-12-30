@@ -1,0 +1,2 @@
+-rw-rw-r--  992/987          5655 2026-04-03 12:00:00 ./videos/Filmz/fish/potato/movie.nfo
+drwxrwxr-x  992/987            10 2025-06-27 12:00:00 ./videos/Filmz/fish/Tomatoman (2019)/

@@ -21,6 +21,7 @@ func TestParseDumpFormats(t *testing.T) {
 		{"find", "find", "dir/file\t42\t1700000000.5\tf\n", "dir/file"},
 		{"ls", "ls", "./dir:\n-rw-r--r-- 1 user group 42 1700000000 file name\n", "dir/file name"},
 		{"lftp", "lftp", "/dir/file\n", "dir/file"},
+		{"lftp_find_long", "lftp", "-rw-rw-r--  992/987          5655 2026-04-03 12:00:00 ./videos/Filmz/fish/potato/movie.nfo\ndrwxrwxr-x  992/987            10 2025-06-27 12:00:00 ./videos/Filmz/fish/Tomatoman (2019)/\n", "videos/Filmz/fish/Tomatoman (2019)"},
 		{"opendirindexer", "opendirindexer", "https://example.org/pub/dir/file\n", "example.org/pub/dir/file"},
 		{"oi_multiple_hosts", "oi", "https://example.org/pub/dir/file\nhttps://other.example/files/item\n", "other.example/files/item"},
 		{"oi_root", "oi", "https://example.org/\n", "example.org"},
@@ -36,6 +37,15 @@ func TestParseDumpFormats(t *testing.T) {
 			}
 			if test.format == "find" && (!entries[0].HasSize || entries[0].Size != 42 || !entries[0].HasModTime || entries[0].ModTime.Unix() != 1700000000 || entries[0].ModTime.Nanosecond() != 500000000) {
 				t.Fatalf("find metadata not preserved: %#v", entries[0])
+			}
+			if test.name == "lftp_find_long" {
+				if len(entries) != 2 || entries[0].Path != "videos/Filmz/fish/potato/movie.nfo" ||
+					entries[0].IsDir || entries[0].Size != 5655 || !entries[0].HasModTime ||
+					entries[0].ModTime.Format("2006-01-02 15:04:05") != "2026-04-03 12:00:00" ||
+					!entries[1].IsDir || entries[1].Size != 10 || !entries[1].HasModTime ||
+					entries[1].ModTime.Format("2006-01-02 15:04:05") != "2025-06-27 12:00:00" {
+					t.Fatalf("lftp find -l metadata not preserved: %#v", entries)
+				}
 			}
 		})
 	}

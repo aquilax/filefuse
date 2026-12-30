@@ -17,7 +17,8 @@ filefuse --format FORMAT <dump-or-archive> <mountpoint>
 * `find`: tab-separated path, size, modification time (Unix seconds), and type
   (`d` or `f`).
 * `ls`: recursive long listing produced by GNU `ls -lR --time-style=+%s`.
-* `lftp`: one path per line, such as the output of lftp's `find` command.
+* `lftp`: one path per line from lftp's `find` command, or long-format entries
+  from `find -l` (including size and modification time).
 * `opendirindexer` (alias `oi`): one absolute URL per line. Each URL's hostname
   becomes a top-level directory, followed by its path.
 * `ncdu`: an ncdu JSON export. The exported root directory and its descendants
@@ -60,6 +61,13 @@ For an FTP server, save lftp's recursive path listing:
 ```sh
 lftp -c 'open ftp://example.org; find /pub; bye' > lftp.txt
 filefuse --format lftp lftp.txt /mnt/files
+```
+
+For file sizes and modification times, use lftp's long listing:
+
+```sh
+lftp -c 'open ftp://example.org; find -l /pub; bye' > lftp-long.txt
+filefuse --format lftp lftp-long.txt /mnt/files
 ```
 
 Install and run [opendirindexer](https://github.com/aquilax/opendirindexer):
